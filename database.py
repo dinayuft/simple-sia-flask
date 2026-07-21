@@ -1,15 +1,15 @@
 import mysql.connector
 from mysql.connector import Error
-
 from config import Config
 
-
 def get_connection():
-    """
-    Membuat koneksi ke database MySQL.
-    """
-
     try:
+        print("HOST     :", Config.HOST)
+        print("PORT     :", Config.PORT)
+        print("USER     :", Config.USER)
+        print("PASSWORD :", repr(Config.PASSWORD))
+        print("DATABASE :", Config.DATABASE)
+
         connection = mysql.connector.connect(
             host=Config.HOST,
             port=Config.PORT,
@@ -18,8 +18,11 @@ def get_connection():
             database=Config.DATABASE
         )
 
+        print("BERHASIL TERHUBUNG KE DATABASE")
         return connection
 
     except Error as e:
-        print(f"Gagal terhubung ke database: {e}")
+        print("========== DATABASE ERROR ==========")
+        print(e)
+        print("====================================")
         return None
