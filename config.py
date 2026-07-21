@@ -4,10 +4,9 @@ from urllib.parse import urlparse
 class Config:
     SECRET_KEY = "praktikum-flask-2026"
     DEBUG = False
-
-    # Cek apakah ada URL database dari Cloud / Vercel
-    DATABASE_URL = os.getenv('DATABASE_URL') or os.getenv('POSTGRES_URL')
-
+    
+    # Otomatis pakai file database SQLite
+    DATABASE = os.path.join(os.path.dirname(__file__), 'app.db')
     if DATABASE_URL:
         # Jika berjalan di Vercel (Mengurai URL koneksi otomatis)
         url = urlparse(DATABASE_URL)
