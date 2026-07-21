@@ -7,7 +7,7 @@ class Config:
     HOST = "localhost"
     PORT = 3306
     USER = "root"
-    PASSWORD = "root"
+    PASSWORD = ""
     DATABASE = "db_akademik"
 
     # Secret Key Flask
